@@ -1,0 +1,17 @@
+#!/bin/bash
+
+gifts=("Chocolate box" "Teddy bear" "Coffee mug" "Book" "Headphones" "Plant" "Watch")
+
+echo "🎄 Merry Christmas Gift Machine 🎄"
+
+while true; do
+    read -r -p "Naam likho (band karne ke liye q): " naam
+    [[ "$naam" == "q" ]] && break
+    [[ -z "$naam" ]] && continue
+
+    gift=${gifts[$((RANDOM % ${#gifts[@]}))]}
+    echo "🎅 $naam, aapka gift hai: $gift 🎁"
+    echo
+done
+
+echo "Happy Holidays! ✨"
